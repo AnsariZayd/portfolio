@@ -332,6 +332,7 @@ export const patent = {
 }
 
 export const awards = [
+  'AI Hackathon — 2nd Place, iLink Digital (Aug 2026) — Built an Azure AI-powered automated test suite for visual UI validation and semantic testing',
   'Smart India Hackathon 2023 — Grand Finale finalist, top 2% of 51,000 ideas',
   'GitHub achievements: Pull Shark, Pair Extraordinaire, Quickdraw',
 ]
