@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowDownToLine, ArrowUpRight, ArrowUp, ArrowRight, Menu, X, ChevronDown, Github, Linkedin, Mail, Copy, Check, MapPin, Award, Trophy, FileText, CircleCheck, Play, Braces, Boxes, Database, CircuitBoard } from 'lucide-react'
+import { ArrowDown, ArrowDownToLine, ArrowUpRight, ArrowUp, ArrowRight, Menu, X, ChevronDown, Github, Linkedin, Mail, Copy, Check, MapPin, BookOpen, Lightbulb, Code2, Star, Award, Trophy, FileText, CircleCheck, Play, Braces, Boxes, Database, Workflow, ScanSearch, Layers, MessageSquareText, RotateCcw, ListChecks, ChartNoAxesCombined } from 'lucide-react'
 import { me, projects, roles, research, credentials, badges, skills } from './data.js'
 import { Diagram } from './Diagram.jsx'
+import { DataFlow } from './DataFlow.jsx'
 
 const profile = me.links.LinkedIn
-const navigation = ['Projects', 'Experience', 'Research', 'Credentials', 'Contact']
+const navigation = ['Projects', 'Coding', 'Experience', 'Research', 'Credentials', 'Contact']
 const featured = projects.slice(0,3)
 const groups = ['All', ...new Set(projects.map(p=>p.category))]
 function External({href, children, className, ...props}) {
@@ -15,7 +16,8 @@ function Header() {
   const toggle=useRef(null)
   return <header onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);toggle.current?.focus()}}}>
     <div className="wrap bar">
-      <a href="#top" className="brand" aria-label="Zayd Ansari, home" onClick={()=>setOpen(false)}><img src="/brand.svg" alt="" width="44" height="44" /></a>
+      <a href="#top" className="brand" aria-label="Zayd Ansari, home" onClick={()=>setOpen(false)}><div className="portrait"><img src="/profile.jpg" alt="" width="2156" height="2880" /></div>
+        <div><h1>Zayd Ansari</h1><span><MapPin size={13}/>Pune, India</span></div></a>
       <nav className={open?'active':''} id="main-nav" aria-label="Main">
         {navigation.map(n=><a key={n} href={'#'+n.toLowerCase()} onClick={()=>setOpen(false)}>{n}</a>)}
       </nav>
@@ -25,24 +27,29 @@ function Header() {
   </header>
 }
 
-function Hero({select}) {
+function Hero() {
   return <section id="about" className="wrap hero">
     <div className="intro">
-      <div className="signature">
-        <div className="portrait"><img src="/profile.jpg" alt="Zayd Ansari" width="2156" height="2880" /></div>
-        <div><strong>Software Engineer at iLink Digital</strong><span><MapPin size={14}/> Pune, India</span></div>
-      </div>
-      <h1>Zayd Ansari</h1>
-      <p className="specialty">Generative AI &amp; Data Engineering</p>
-      <p className="lead">I build AI agents in Python for Power BI. My Microsoft Fabric pipelines have processed 1M+ records for 15+ dashboards.</p>
+      <p className="signature">Software Engineer at iLink Digital</p>
+      <h2>Generative AI &amp;<br/>Data Engineering</h2>
+      <p className="lead">I design AI applications and the data systems they depend on. My work ranges from local AI assistants to cloud pipelines that have processed over a million records.</p>
       <div className="actions">
         <a href="#projects" className="button primary">View projects <ArrowDown size={18}/></a>
         <External href={me.links.GitHub} className="social" aria-label="GitHub"><Github/>GitHub</External>
         <External href={profile} className="social" aria-label="LinkedIn"><Linkedin/>LinkedIn</External>
       </div>
     </div>
-    <Diagram onSelect={select}/>
+    <DataFlow/>
   </section>
+}
+
+function Highlights(){
+  return <div className="wrap highlights">
+    <a href="#research"><Lightbulb/><span><strong>Patent co-inventor</strong>Microgrid simulation</span></a>
+    <a href="#publications"><BookOpen/><span><strong>3 research papers</strong>Robotics and energy</span></a>
+    <a href="#awards"><Trophy/><span><strong>AI Hackathon runner-up</strong>iLink Digital, 2026</span></a>
+    <a href="#coding"><Code2/><span><strong>667 problems solved</strong>LeetCode</span></a>
+  </div>
 }
 
 function Example({project:p}) {
@@ -81,33 +88,118 @@ function CaseStudy({project:p, close}) {
   </dialog>
 }
 
-function Poster({art}) {
-  return <div aria-hidden="true" className={'poster '+art}>
-    {art==='agents'?<svg viewBox="0 0 340 172" fill="none">
-      <path d="M69 86H97Q109 86 109 74V43Q109 31 121 31H145M69 86H145M69 86H97Q109 86 109 98V129Q109 141 121 141H145 M197 31H220Q232 31 232 43V129Q232 141 220 141H197 M197 86H270" stroke="#75d6eb" strokeWidth="1.7"/>
-      {[[48,86,Boxes],[171,31,CircuitBoard],[171,86,Database],[171,141,Braces],[289,86,CircleCheck]].map(([x,y,Icon],i)=>
-        <g key={i} transform={'translate('+x+' '+y+')'}><rect x="-23" y="-19" width="46" height="38" rx="8" fill={i===4?'#97f6e4':'#12354b'} stroke="#72dacf"/><Icon x="-10" y="-10" size={20} color={i===4?'#183040':'#aef7fb'}/></g>)}
-      </svg>:art==='model'?<div className="measure"><span>Calculate total sales</span><code><b>Total Sales</b> =<br/> &nbsp;SUM(Sales[Amount])</code></div>:
-      <div className="chart">{[25,38,33,52,63,48,70,64,85,73,98].map((height,i)=><i key={i} style={{height:height+'%'}}/>)}</div>}
+const studies = {
+  agents: {
+    title:'From product brief to system design',
+    intro:'Five agents turn a product brief into a system design, database schema and REST APIs. I gave one agent the job of finding gaps and requesting revisions.',
+    icons:[FileText, Boxes, ScanSearch],
+    icon:Workflow,
+    demo:'Room booking app',
+    labels:['Product brief','Draft design','Critic review']
+  },
+  model: {
+    title:'Power BI measures in plain English',
+    intro:'I fine-tuned 3B–4B language models to work with Power BI. The assistant checks the data model before it acts. Running locally avoids third-party inference fees.',
+    icons:[MessageSquareText, Database, Braces],
+    icon:MessageSquareText,
+    demo:'Sales analysis',
+    labels:['Analyst request','Schema check','DAX measure']
+  },
+  pipeline: {
+    title:'Keeping historical reports accurate',
+    intro:'I built Microsoft Fabric pipelines that processed 1M+ records for 15+ dashboards. Versioned records keep past sales tied to the right region when a customer moves.',
+    icons:[Database, ListChecks, ChartNoAxesCombined],
+    icon:Layers,
+    demo:'Customer relocation',
+    labels:['Raw data','Validation','Reporting']
+  }
+}
+
+function Walkthrough({project}) {
+  const {icons,demo,labels}=studies[project.art]
+  const [step,setStep]=useState(0)
+  return <div className="walkthrough">
+    <div className="demo-head"><span>Example</span><strong>{demo}</strong></div>
+    <div className="path" role="group" aria-label={demo+' steps'}>
+      {project.steps.map(([label],i)=>{
+        const Icon=icons[i]
+        return <button key={label} aria-pressed={step===i} onClick={()=>setStep(i)}>
+          <span><Icon aria-hidden="true"/></span>{label}
+        </button>
+      })}
+    </div>
+    <div className="readout" aria-live="polite" aria-atomic="true">
+      <div className="demo-head"><strong>{labels[step]}</strong><span>{step+1} / {project.steps.length}</span></div>
+      {project.art==='model'&&step===2?<code>{project.steps[step][1]}</code>:<p>{project.steps[step][1]}</p>}
+      <button onClick={()=>setStep((step+1)%project.steps.length)}>
+        {step===project.steps.length-1?<>Start again <RotateCcw/></>:<>Next <ArrowRight/></>}
+      </button>
+    </div>
   </div>
 }
 
-function Cards({select}) {
-  return <div className="cards">{featured.map((p,i)=><article className="card" key={p.title}>
-    <Poster art={p.art}/><div className="card-copy">
-    <h3><button onClick={()=>select(i)}>{p.title} <ArrowUpRight size={21}/></button></h3>
-    <p>{p.summary}</p>
-    <div className="tools">{p.tools.slice(0,3).join('  /  ')}</div>
-    <div className="links">{p.gh?<><External href={p.live}>Live demo <ArrowUpRight/></External><External href={p.gh}><Github/> Code</External></>:<button onClick={()=>select(i)}>Read case study <ArrowRight/></button>}</div>
-    </div></article>)}</div>
+function Showcase({select}) {
+  const [current,setCurrent]=useState(0)
+  const project=featured[current]
+  const {title,intro}=studies[project.art]
+  return <>
+    <div className="switcher" role="group" aria-label="Featured projects">
+      {featured.map((p,i)=>{
+        const Icon=studies[p.art].icon
+        return <button key={p.art} aria-pressed={current===i} onClick={()=>setCurrent(i)}>
+          <Icon aria-hidden="true"/>{p.title}
+        </button>
+      })}
+    </div>
+    <article className="study" aria-label={project.title}>
+      <div className="overview" aria-live="polite">
+        <small>{project.work}</small>
+        <h3>{title}</h3>
+        <p>{intro}</p>
+        <div className="stack">{project.tools.join('  ·  ')}</div>
+        <div className="study-actions">
+          <button className="button primary" onClick={()=>select(current)}>Case study <ArrowUpRight size={18}/></button>
+          {project.live&&<External className="social" href={project.live}><Play/>Live demo</External>}
+          {project.gh&&<External className="social" href={project.gh}><Github/>Code</External>}
+        </div>
+      </div>
+      <Walkthrough key={project.art} project={project}/>
+    </article>
+  </>
+}
+
+function CodingProfiles(){
+  return <section id="coding" className="wrap section split coding">
+    <div className="rail"><h2>Coding profiles</h2><a href="#certifications" className="text-action">See certifications <ArrowDown/></a></div>
+    <div className="profiles">
+      <External href={me.links.LeetCode} className="score leetcode">
+        <h3>LeetCode <ArrowUpRight/></h3>
+        <div><strong>667</strong> problems solved</div>
+        <div className="distribution" aria-hidden="true"><i/><i/><i/></div>
+        <p>279 Easy, 357 Medium, 31 Hard</p><p>365 Days Badge</p>
+      </External>
+      <External href={me.links.HackerRank} className="score hackerrank">
+        <h3>HackerRank <ArrowUpRight/></h3>
+        <div><strong>5 stars</strong> in 5 skills</div>
+        <div className="stars" aria-hidden="true">{[1,2,3,4,5].map(i=><Star key={i} size={17} fill="currentColor"/>)}</div>
+        <p>Problem Solving, Python, SQL, C++ and Java</p>
+      </External>
+      <External href={me.links.GitHub} className="profile-link">
+        <h3>GitHub <ArrowUpRight/></h3><p>Projects and source code</p>
+      </External>
+      <External href={me.links.Kaggle} className="profile-link">
+        <h3>Kaggle <ArrowUpRight/></h3><p>4 public notebooks</p>
+      </External>
+    </div>
+  </section>
 }
 
 function Work({select}) {
   const [all,setAll]=useState(false), [filter,setFilter]=useState('All')
   const list=projects.filter(p=>filter==='All'||p.category===filter)
-  return <section id="projects" className="wrap section work">
-    <div className="sectionhead"><h2>{all?'Project index':'Selected work'}</h2>
-      <button className="text-action" aria-expanded={all} onClick={()=>{setAll(!all);setFilter('All')}}>{all?'Selected work':'All projects ('+projects.length+')'} {all?<X/>:<ArrowRight/>}</button>
+  return <section id="projects" className="work"><div className="wrap section">
+    <div className="sectionhead"><h2>{all?'Project index':'Featured projects'}</h2>
+      <button className="text-action" aria-expanded={all} onClick={()=>{setAll(!all);setFilter('All')}}>{all?'Featured projects':'All projects ('+projects.length+')'} {all?<X/>:<ArrowRight/>}</button>
     </div>
     {all?<><div role="group" className="filters" aria-label="Project categories">{groups.map(g=><button key={g} aria-pressed={g===filter} onClick={()=>setFilter(g)}>{g}</button>)}</div>
       <div className="project-list">{list.map(p=><article key={p.title} className="row">
@@ -115,24 +207,24 @@ function Work({select}) {
         <div className="links">{p.art&&<button onClick={()=>select(projects.indexOf(p))}>Case study <ArrowUpRight/></button>}
         {p.gh&&<External href={p.gh}><Github/> Code</External>}
         {p.live&&<External href={p.live}>{p.gh?'Demo':'Sign in'} <ArrowUpRight/></External>}</div>
-      </article>)}</div></>:<Cards select={select}/>}
-  </section>
+      </article>)}</div></>:<Showcase select={select}/>}
+  </div></section>
 }
 
 function Expand({title,children,id}) {
   return <details id={id}><summary>{title}<ChevronDown size={19}/></summary>{children}</details>
 }
 
-function Experience(){
+function Experience({select}){
   return <section className="wrap section split" id="experience">
-    <div className="rail"><h2>Experience</h2><p>From Microsoft Fabric pipelines to local language models at iLink Digital.</p>
+    <div className="rail"><h2>Experience</h2><p>My path at iLink Digital, from data engineering to generative AI.</p>
       <External className="text-action" href="/resume.pdf"><FileText size={17}/>Read resume <ArrowUpRight/></External>
     </div>
     <div><ol className="timeline">{roles.slice(0,3).map(([title,when,summary])=><li key={title}>
       <div className="role"><h3>{title}</h3><span>{when}</span></div><p>{summary}</p>
     </li>)}</ol>
     <Expand title="Earlier internships">{roles.slice(3).map(([title,when,summary,org])=><div key={title} className="sub"><small>{when}</small><h3>{org}</h3><p>{title}. {summary}</p></div>)}</Expand>
-    <Expand title="Technical skills" id="skills">{Object.entries(skills).map(([key,values])=><div key={key} className="sub"><h3>{key}</h3><p>{values.join(', ')}</p></div>)}</Expand>
+    <Expand title="Technical skills" id="skills"><div className="skill-visual"><Diagram onSelect={select}/></div>{Object.entries(skills).map(([key,values])=><div key={key} className="sub"><h3>{key}</h3><p>{values.join(', ')}</p></div>)}</Expand>
     <Expand title="Education" id="education"><div className="sub"><small>2021 – 2025</small><h3>Vishwakarma Institute of Technology, Pune</h3><p>B.Tech in Electronics and Telecommunications Engineering</p></div></Expand></div>
   </section>
 }
@@ -162,7 +254,7 @@ function Credentials(){
     <External className="text-action" href={profile+'/details/certifications/'}>Full list on LinkedIn <ArrowUpRight/></External></div>
     <div className="certs" id="certifications">{credentials.slice(0,5).map(c=><Credential key={c.t} item={c}/>)}
       <Expand title="Courses and additional certificates">{credentials.slice(5).map(c=><Credential key={c.t} item={c}/>)}
-        <div className="sub"><h3>HackerRank</h3><p>{badges.join(', ')}</p></div></Expand>
+        <div className="sub"><h3>HackerRank certificates</h3><div className="links certificates">{badges.map(([name,id])=><External key={id} href={'https://www.hackerrank.com/certificates/'+id}>{name} <ArrowUpRight/></External>)}</div></div></Expand>
     </div>
   </section>
 }
@@ -200,9 +292,11 @@ export default function App(){
     <a href="#main" className="skip">Skip to content</a>
     <Header/>
     <main id="main">
-      <Hero select={setSelected}/>
+      <Hero/>
+      <Highlights/>
       <Work select={setSelected}/>
-      <Experience/>
+      <CodingProfiles/>
+      <Experience select={setSelected}/>
       <Recognition/>
       <Credentials/>
     </main>

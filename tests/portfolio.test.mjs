@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { credentials, projects, research } from '../src/data.js'
+import { badges, me, credentials, projects, research } from '../src/data.js'
 
 const html = fs.readFileSync('dist/index.html', 'utf8')
 
@@ -47,4 +47,27 @@ test('the publication and certification links use HTTPS and verified titles', ()
     assert.equal(new URL(link).protocol,'https:')
   }
   assert.equal(credentials.find(c=>c.by==='Databricks').d,'Oct 2025')
+})
+
+test('the introduction covers AI and data work and the projects offer a working example', () => {
+  const lead=html.match(/<p class="lead">([^<]+)<\/p>/)[1]
+  assert.match(lead,/AI applications.*data systems.*million records/)
+  assert.ok(html.includes('class="flow"'))
+  assert.ok(html.includes('Patent co-inventor'))
+  assert.ok(html.includes('Room booking app'))
+  assert.ok(html.includes('aria-label="Featured projects"'))
+})
+
+test('the profile links, evidence and certificate links are in the delivered HTML', () => {
+  const coding=html.split('id="coding"')[1].split('</section>')[0]
+  const person=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1])
+  for(const name of ['LeetCode','HackerRank','GitHub','Kaggle']){
+    const link=me.links[name]
+    assert.ok(coding.includes('href="'+link+'"'))
+    assert.ok(person.sameAs.includes(link))
+  }
+  assert.ok(coding.includes('667') && coding.includes('365 Days Badge') && coding.includes('5 stars'))
+  assert.doesNotMatch(coding, /streak/i)
+  assert.equal(new Set(badges.map(([,id])=>id)).size,6)
+  for(const [,id] of badges) assert.ok(html.includes('https://www.hackerrank.com/certificates/'+id))
 })

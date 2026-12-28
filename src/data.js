@@ -6,7 +6,7 @@ export const me = {
     "LinkedIn": "https://www.linkedin.com/in/ansari-zayd-ahmed",
     "LeetCode": "https://leetcode.com/u/Ansari_Zayd/",
     "HackerRank": "https://www.hackerrank.com/profile/ahmedansarizayd",
-    "Kaggle": "https://kaggle.com/ansarizaydahmed"
+    "Kaggle": "https://www.kaggle.com/ansarizaydahmed"
   }
 }
 
@@ -398,12 +398,12 @@ export const credentials = [
 ]
 
 export const badges = [
-  "Software Engineer",
-  "SQL (Advanced)",
-  "REST API (Intermediate)",
-  "JavaScript (Intermediate)",
-  "Problem Solving (Intermediate)",
-  "React (Basic)"
+  ["Software Engineer","38bdeb08531a"],
+  ["SQL (Advanced)","3c6b5cd7845f"],
+  ["REST API (Intermediate)","d6b96263201e"],
+  ["JavaScript (Intermediate)","ee9f6128ce47"],
+  ["Problem Solving (Intermediate)","d2c1431a7f9d"],
+  ["React (Basic)","3a9738fab4bb"]
 ]
 
 export const skills = {
